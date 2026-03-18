@@ -1,0 +1,24 @@
+# Ansible runtime artifacts
+.claude/
+*.retry
+*.log
+
+# Sensitive local config — copy the .example files and fill in your values
+ansible.cfg
+inventory/hosts.ini
+inventory/host_vars/
+
+# Vault files
+*vault*
+*.vault
+group_vars/*/vault.yml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor
+.vscode/
+.idea/
+*.swp

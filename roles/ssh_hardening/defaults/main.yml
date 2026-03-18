@@ -1,0 +1,9 @@
+---
+ssh_port: 22
+ssh_allowed_group: ""
+ssh_password_auth: false
+ssh_max_auth_tries: 3
+ssh_max_sessions: 2
+ssh_client_alive_interval: 15
+ssh_client_alive_count_max: 3
+ssh_login_grace_time: 30

@@ -1,0 +1,8 @@
+---
+updates_index_time: "*-*-* 20:36"
+updates_upgrade_time: "*-*-* 20:40"
+updates_automatic_reboot: false
+updates_automatic_reboot_time: "02:00"
+updates_reboot_with_users: false
+updates_mail_on_error: ""
+updates_remove_unused_dependencies: true

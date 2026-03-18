@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  author: local
+  description: System updates and automatic security upgrade configuration
+  min_ansible_version: "2.12"
+
+dependencies: []

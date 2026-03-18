@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  author: local
+  description: SSH daemon hardening - crypto algorithms, authentication, forwarding restrictions
+  min_ansible_version: "2.12"
+
+dependencies: []

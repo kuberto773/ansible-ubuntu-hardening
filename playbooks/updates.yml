@@ -1,0 +1,8 @@
+---
+- name: System updates and automatic security upgrades
+  hosts: hardened
+  become: true
+  # serial: 1
+  # max_fail_percentage: 0
+  roles:
+    - role: updates

@@ -1,0 +1,29 @@
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+
+Unattended-Upgrade::Package-Blacklist {
+};
+
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::InstallOnShutdown "false";
+
+{% if updates_mail_on_error != "" %}
+Unattended-Upgrade::Mail "{{ updates_mail_on_error }}";
+Unattended-Upgrade::MailReport "on-change";
+{% endif %}
+
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "{{ updates_remove_unused_dependencies | lower }}";
+Unattended-Upgrade::Remove-Unused-Dependencies "{{ updates_remove_unused_dependencies | lower }}";
+
+Unattended-Upgrade::Automatic-Reboot "{{ updates_automatic_reboot | lower }}";
+{% if updates_automatic_reboot %}
+Unattended-Upgrade::Automatic-Reboot-Time "{{ updates_automatic_reboot_time }}";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "{{ updates_reboot_with_users | lower }}";
+{% endif %}
+
+Unattended-Upgrade::SyslogEnable "true";
+Unattended-Upgrade::SyslogFacility "daemon";
+Unattended-Upgrade::Verbose "false";

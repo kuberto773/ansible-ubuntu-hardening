@@ -1,0 +1,59 @@
+# Managed by Ansible - do not edit manually
+# Source: https://github.com/imthenachoman/How-To-Secure-A-Linux-Server
+
+Port {{ ssh_port }}
+
+# HostKey preference order: Ed25519 first (modern), RSA as fallback, ECDSA last.
+# DSA removed — fixed at 1024 bits by spec, broken since 2013.
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+
+# Ciphers and keying
+KexAlgorithms curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group-exchange-sha256
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,umac-128@openssh.com
+
+# Authentication
+PermitRootLogin no
+PasswordAuthentication {{ 'yes' if ssh_password_auth else 'no' }}
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+UsePAM yes
+HostbasedAuthentication no
+IgnoreRhosts yes
+
+MaxAuthTries {{ ssh_max_auth_tries }}
+MaxSessions {{ ssh_max_sessions }}
+LoginGraceTime {{ ssh_login_grace_time }}
+
+{% if ssh_allowed_group != '' %}
+AllowGroups {{ ssh_allowed_group }}
+{% endif %}
+
+# Reject client RSA keys shorter than 3072 bits (OpenSSH 9.1+)
+RequiredRSASize 3072
+
+# Connection
+TCPKeepAlive no
+ClientAliveInterval {{ ssh_client_alive_interval }}
+ClientAliveCountMax {{ ssh_client_alive_count_max }}
+Compression no
+UseDNS no
+PermitUserEnvironment no
+
+# Disable all tunnelling and forwarding
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+AllowStreamLocalForwarding no
+GatewayPorts no
+PermitTunnel no
+
+# Override default of no subsystems
+Subsystem sftp internal-sftp -f AUTHPRIV -l INFO
+
+# Logging
+SyslogFacility AUTH
+LogLevel VERBOSE
+PrintLastLog yes

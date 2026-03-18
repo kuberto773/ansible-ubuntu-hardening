@@ -1,0 +1,45 @@
+---
+- name: Remove DSA host key
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/ssh/ssh_host_dsa_key
+    - /etc/ssh/ssh_host_dsa_key.pub
+  notify: reload sshd
+
+- name: Remove weak DH moduli (< 3072 bits)
+  ansible.builtin.shell: >
+    awk '$5 >= 3071' /etc/ssh/moduli > /etc/ssh/moduli.tmp &&
+    mv /etc/ssh/moduli.tmp /etc/ssh/moduli
+  args:
+    executable: /bin/bash
+  register: moduli_result
+  changed_when: moduli_result.rc == 0
+  notify: reload sshd
+
+- name: Comment out all directives in base sshd_config except Include
+  ansible.builtin.replace:
+    path: /etc/ssh/sshd_config
+    regexp: '^(?!#|Include\s|$)(.+)$'
+    replace: '#\1'
+  notify: reload sshd
+
+- name: Deploy SSH hardening drop-in configuration
+  ansible.builtin.template:
+    src: 00-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/00-hardening.conf
+    owner: root
+    group: root
+    mode: '0600'
+  notify: reload sshd
+
+- name: Validate sshd configuration
+  ansible.builtin.command: sshd -t
+  changed_when: false
+
+- name: Ensure sshd is enabled and running
+  ansible.builtin.service:
+    name: sshd
+    state: started
+    enabled: true

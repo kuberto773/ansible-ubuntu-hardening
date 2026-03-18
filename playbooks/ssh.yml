@@ -1,0 +1,12 @@
+---
+# WARNING: Before running this playbook:
+#   1. Open a SECOND SSH session to the target - keep it open throughout.
+#      If sshd fails to reload you still have a way back in.
+#   2. Ensure your public key is in ~/.ssh/authorized_keys on the target.
+#   3. Run with --check first: ansible-playbook playbooks/ssh.yml --check
+
+- name: SSH hardening
+  hosts: hardened
+  become: true
+  roles:
+    - role: ssh_hardening

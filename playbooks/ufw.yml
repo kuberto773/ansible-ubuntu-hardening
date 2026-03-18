@@ -1,0 +1,6 @@
+---
+- name: UFW firewall
+  hosts: hardened
+  become: true
+  roles:
+    - role: ufw

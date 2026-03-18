@@ -1,0 +1,6 @@
+---
+- name: NTP synchronisation
+  hosts: hardened
+  become: true
+  roles:
+    - role: ntp

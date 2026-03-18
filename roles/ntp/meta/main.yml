@@ -1,0 +1,7 @@
+---
+galaxy_info:
+  author: local
+  description: NTP synchronisation via systemd-timesyncd
+  min_ansible_version: "2.12"
+
+dependencies: []

@@ -1,0 +1,14 @@
+---
+- name: reload systemd and restart apt-daily timer
+  ansible.builtin.systemd:
+    name: apt-daily.timer
+    state: restarted
+    daemon_reload: true
+    enabled: true
+
+- name: reload systemd and restart apt-daily-upgrade timer
+  ansible.builtin.systemd:
+    name: apt-daily-upgrade.timer
+    state: restarted
+    daemon_reload: true
+    enabled: true

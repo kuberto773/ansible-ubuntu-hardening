@@ -1,0 +1,86 @@
+---
+ufw_rules:
+  - port: 22
+    proto: tcp
+    comment: SSH
+
+  # Web
+  - port: 80
+    proto: tcp
+    comment: HTTP
+  - port: 443
+    proto: tcp
+    comment: HTTPS
+
+  # Kubernetes / k3s
+  - port: 6443
+    proto: tcp
+    comment: k3s API
+  - port: 2379
+    proto: tcp
+    comment: etcd
+  - port: 2380
+    proto: tcp
+    comment: etcd
+  - port: 10250
+    proto: tcp
+    comment: kubelet
+  - port: 10256
+    proto: tcp
+    comment: kube-proxy
+  - port: 10257
+    proto: tcp
+    comment: kube-controller-manager
+  - port: 10259
+    proto: tcp
+    comment: kube-scheduler
+  - port: 10260
+    proto: tcp
+    comment: k3s metrics
+
+  # Observability
+  - port: 9100
+    proto: tcp
+    comment: node_exporter
+
+  # Databases
+  - port: 5432
+    proto: tcp
+    comment: PostgreSQL
+  - port: 3306
+    proto: tcp
+    comment: MySQL
+
+  # Messaging
+  - port: 5672
+    proto: tcp
+    comment: RabbitMQ AMQP
+  - port: 15672
+    proto: tcp
+    comment: RabbitMQ Management UI
+
+  # Storage
+  - port: 30901
+    proto: tcp
+    comment: MinIO Console
+
+  # Printing
+  - port: 631
+    proto: tcp
+    comment: CUPS
+
+  # MetalLB
+  - port: 7946
+    proto: tcp
+    comment: MetalLB speaker
+  - port: 7946
+    proto: udp
+    comment: MetalLB speaker
+  - port: 7472
+    proto: tcp
+    comment: MetalLB BGP
+
+  # Flannel
+  - port: 8472
+    proto: udp
+    comment: Flannel VXLAN
